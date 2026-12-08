@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 430" width="1010" height="430" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">COVID-19 data pipeline on Databricks</title>
+  <desc id="desc">The COVID Tracking API feeds the ingestion notebook, which writes the bronze Delta table. Cleaning reads bronze and writes silver. Preparation reads silver and writes gold. Visualization reads gold and draws a Folium map.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1b3139"/>
+    </marker>
+  </defs>
+  <rect width="1010" height="430" fill="#ffffff"/>
+
+  <!-- Groups -->
+  <rect x="190" y="20" width="800" height="160" rx="12" fill="#f7f8f9" stroke="#c3cbd0"/>
+  <text x="206" y="46" font-size="15" font-weight="bold" fill="#1b3139">Databricks Workflow</text>
+  <text x="974" y="46" font-size="13" text-anchor="end" fill="#4a5b63">PySpark notebooks, run in order from left to right</text>
+  <rect x="190" y="230" width="600" height="180" rx="12" fill="#f7f8f9" stroke="#c3cbd0"/>
+  <text x="206" y="392" font-size="15" font-weight="bold" fill="#1b3139">Delta Lake</text>
+  <text x="774" y="392" font-size="13" text-anchor="end" fill="#4a5b63">tables in the covid_usa schema</text>
+
+  <!-- Source -->
+  <rect x="20" y="75" width="130" height="80" rx="8" fill="#ffffff" stroke="#1b3139" stroke-width="1.5"/>
+  <g text-anchor="middle" fill="#1b3139">
+    <text x="85" y="103" font-size="14" font-weight="bold">COVID Tracking</text>
+    <text x="85" y="121" font-size="14" font-weight="bold">API</text>
+    <text x="85" y="142" font-size="13" fill="#4a5b63">daily.csv</text>
+  </g>
+
+  <!-- Notebooks -->
+  <g fill="#ffffff" stroke="#c4321f" stroke-width="1.5">
+    <rect x="210" y="75" width="150" height="80" rx="8"/>
+    <rect x="410" y="75" width="150" height="80" rx="8"/>
+    <rect x="610" y="75" width="150" height="80" rx="8"/>
+    <rect x="820" y="75" width="150" height="80" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#1b3139">
+    <g font-size="15" font-weight="bold">
+      <text x="285" y="110">1. Ingestion</text>
+      <text x="485" y="110">2. Cleaning</text>
+      <text x="685" y="110">3. Preparation</text>
+      <text x="895" y="110">4. Visualization</text>
+    </g>
+    <g font-size="13" fill="#4a5b63">
+      <text x="285" y="133">download the data</text>
+      <text x="485" y="133">fix types and nulls</text>
+      <text x="685" y="133">totals by state, year</text>
+      <text x="895" y="133">draw the map</text>
+    </g>
+  </g>
+
+  <!-- Tables -->
+  <g stroke-width="1.5">
+    <rect x="210" y="260" width="150" height="100" rx="8" fill="#f6e3d3" stroke="#8a4b1d"/>
+    <rect x="410" y="260" width="150" height="100" rx="8" fill="#e6eaed" stroke="#5c6b73"/>
+    <rect x="610" y="260" width="150" height="100" rx="8" fill="#fbefc4" stroke="#8a6a00"/>
+    <rect x="820" y="260" width="150" height="100" rx="8" fill="#ffffff" stroke="#1b3139"/>
+  </g>
+  <g text-anchor="middle" fill="#1b3139">
+    <g font-size="15" font-weight="bold">
+      <text x="285" y="290">Bronze</text>
+      <text x="485" y="290">Silver</text>
+      <text x="685" y="290">Gold</text>
+      <text x="895" y="306">Folium map</text>
+    </g>
+    <g font-size="13">
+      <text x="285" y="314">bronze_daily_cases</text>
+      <text x="485" y="314">silver_daily_cases</text>
+      <text x="685" y="314">gold_cases_by_</text>
+      <text x="685" y="330">state_year</text>
+    </g>
+    <g font-size="12" fill="#4a5b63">
+      <text x="285" y="346">as received</text>
+      <text x="485" y="346">typed columns</text>
+      <text x="685" y="348">ready to use</text>
+      <text x="895" y="328">cases and deaths</text>
+    </g>
+  </g>
+
+  <!-- Flow -->
+  <g fill="none" stroke="#1b3139" stroke-width="1.8" marker-end="url(#arrow)">
+    <path d="M150 115 H208"/>
+    <path d="M285 155 V258"/>
+    <path d="M360 300 H385 V115 H408"/>
+    <path d="M485 155 V258"/>
+    <path d="M560 300 H585 V115 H608"/>
+    <path d="M685 155 V258"/>
+    <path d="M760 300 H800 V115 H818"/>
+    <path d="M895 155 V258"/>
+  </g>
+  <g font-size="12" fill="#4a5b63">
+    <text x="292" y="210">write</text>
+    <text x="492" y="210">write</text>
+    <text x="692" y="210">write</text>
+    <text x="392" y="210">read</text>
+    <text x="592" y="210">read</text>
+    <text x="807" y="210">read</text>
+  </g>
+</svg>
